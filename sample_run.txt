@@ -1,0 +1,345 @@
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 1
+
+Enter room number: C-201
+
+Enter block: C
+
+Enter floor: 2
+
+Enter room type (Single/Double/Triple): Double
+
+Enter capacity: 2
+
+Room added successfully.
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 2
+
+Enter register number: 7376252IT009
+
+Enter student name: Kavin S
+
+Enter year: II
+
+Preferred block (Enter for any): C
+
+Preferred room type (Enter for any): Double
+
+Student allotted successfully.
+
+Room number: C-201
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 2
+
+Enter register number: 7376252IT009
+
+Student is already allotted.
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 6
+
+Enter register number: 7376252AL000
+
+
+
+Student Details
+
+Name: Vishal R
+
+Register Number: 7376252AL000
+
+Year: II
+
+Room: A-204
+
+Block: A
+
+Floor: 2
+
+Room Type: Double
+
+Roommates:
+
+Sanjay P
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 5
+
+
+
+--- VACANCIES BY ROOM ---
+
+Room: A-101 | Block: A | Type: Single | Free beds: 0
+
+Room: A-102 | Block: A | Type: Double | Free beds: 0
+
+Room: A-204 | Block: A | Type: Double | Free beds: 0
+
+Room: A-205 | Block: A | Type: Triple | Free beds: 2
+
+Room: B-101 | Block: B | Type: Single | Free beds: 0
+
+Room: B-102 | Block: B | Type: Double | Free beds: 2
+
+Room: B-201 | Block: B | Type: Triple | Free beds: 1
+
+Room: B-202 | Block: B | Type: Double | Free beds: 2
+
+Room: C-101 | Block: C | Type: Triple | Free beds: 2
+
+Room: C-102 | Block: C | Type: Double | Free beds: 2
+
+Room: C-201 | Block: C | Type: Double | Free beds: 1
+
+
+
+--- VACANCIES BY BLOCK ---
+
+Block A : 2 free beds
+
+Block B : 5 free beds
+
+Block C : 5 free beds
+
+
+
+--- VACANCIES BY TYPE ---
+
+Single : 0 free beds
+
+Double : 7 free beds
+
+Triple : 5 free beds
+
+
+
+--- BLOCK OCCUPANCY ---
+
+Block A : 75.0 % occupied
+
+Block B : 37.5 % occupied
+
+Block C : 28.57 % occupied
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 4
+
+Enter register number: 7376252IT009
+
+Enter new room number: A-205
+
+Student transferred successfully.
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 6
+
+Enter register number: 7376252IT009
+
+
+
+Student Details
+
+Name: Kavin S
+
+Register Number: 7376252IT009
+
+Year: II
+
+Room: A-205
+
+Block: A
+
+Floor: 2
+
+Room Type: Triple
+
+Roommates:
+
+Meena R
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 3
+
+Enter register number: 7376252IT009
+
+Student vacated successfully.
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 9
+
+Invalid choice.
+
+
+
+===== HOSTEL ROOM ALLOCATION =====
+
+1. Add Room
+
+2. Allot Student
+
+3. Vacate Student
+
+4. Transfer Student
+
+5. View Vacancies
+
+6. Search Student
+
+0. Exit
+
+Enter your choice: 0
+
+Thank you!
