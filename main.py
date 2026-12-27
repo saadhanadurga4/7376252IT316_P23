@@ -1,30 +1,18 @@
-
 # Name: Saadhana Durga S
 # Register Number: 7376252IT316
 # Project: P23 - Hostel Room Allocation
 class Student:
-    def __init__(self, reg_no, name, year):
-        self.reg_no = reg_no
-        self.name = name
-        self.year = year
+    def __init__(self,reg_no,name,year):
+        self.reg_no=reg_no
+        self.name=name
+        self.year=year
 class Room:
-    def __init__(self, room_no, block, floor, room_type):
+    def __init__(self,room_no,block,floor,room_type,capacity):
         self.room_no=room_no
         self.block=block
         self.floor=floor
         self.room_type=room_type
-        # self.capacity=capacity
-
-        if room_type=="Single":
-            self.capacity=1
-        elif room_type=="Double":
-            self.capacity=2
-        elif room_type=="Triple":
-            self.capacity = 3
-        else:
-            raise ValueError("Invalid room type")
-        
-        
+        self.capacity=capacity
         self.students=[]
     def free_beds(self):
         
@@ -43,9 +31,7 @@ class HostelManager:
                 for line in f:
                     data=line.strip().split("|")
                     if len(data)==5:
-                        room=Room(data[0],data[1],int(data[2]),data[3])
-                        
-                       
+                        room=Room(data[0],data[1],int(data[2]),data[3],int(data[4]))
                         self.rooms[room.room_no]=room
         except FileNotFoundError:
             pass
@@ -56,7 +42,7 @@ class HostelManager:
                     if len(data)==4:
                         room=self.rooms.get(data[0])
                         if room and self.find_student(data[1])[0] is None:
-                            s = Student(data[1], data[2], data[3])
+                            s=Student(data[1],data[2],data[3])
                             room.add_student(s)
         except FileNotFoundError:
             pass
@@ -76,7 +62,6 @@ class HostelManager:
                     return room,s
         return None,None
 def add_room(mgr):
-    
     room_no=input("Enter room number: ").strip()
     if room_no in mgr.rooms:
         print("Room already exists")
@@ -84,14 +69,14 @@ def add_room(mgr):
     block=input("Enter block: ").strip().upper()
     floor=int(input("Enter floor: "))
     room_type=input("Enter room type (Single/Double/Triple): ").strip().capitalize()
-    if room_type not in ["Single","Double","Triple"]:
-        print("Invalid room type")
+    capacity=int(input("Enter room capacity: "))
+    if room_type not in ["Single","Double","Triple"] or capacity<=0:
+        print("Invalid room details")
         return
-    room = Room(room_no,block,floor,room_type)
+    room=Room(room_no,block,floor,room_type,capacity)
     mgr.rooms[room_no]=room
     mgr.save_rooms()
-
-   
+    print("Room added successfully")
 def allot_student(mgr):
     reg_no=input("Enter register number: ").strip()
     room,student=mgr.find_student(reg_no)
@@ -102,6 +87,9 @@ def allot_student(mgr):
     year=input("Enter year: ")
     block=input("Preferred block (Enter for any): ").strip().upper()
     room_type=input("Preferred room type (Enter for any): ").strip().capitalize()
+    if room_type not in ["","Single","Double","Triple"]:
+        print("Invalid room type")
+        return
     chosen=None
     for r in mgr.rooms.values():
         if r.free_beds()>0:
@@ -116,7 +104,7 @@ def allot_student(mgr):
     if chosen is None:
         print("No rooms available")
         return
-    s=Student(reg_no, name, year)
+    s=Student(reg_no,name,year)
     chosen.add_student(s)
     mgr.save_allotments()
     print("Student allotted successfully")
@@ -132,20 +120,20 @@ def vacate_student(mgr):
     print("Student vacated successfully")
 def transfer_student(mgr):
     reg_no=input("Enter register number: ").strip()
-    old_room, student=mgr.find_student(reg_no)
+    old_room,student=mgr.find_student(reg_no)
     if old_room is None:
         print("Student not found")
         return
-    new_no = input("Enter new room number: ").strip()
+    new_no=input("Enter new room number: ").strip()
     if new_no not in mgr.rooms:
         print("Room not found")
         return
-    new_room = mgr.rooms[new_no]
-    if new_room == old_room:
+    new_room=mgr.rooms[new_no]
+    if new_room==old_room:
         print("Student is already in this room")
         return
     if new_room.free_beds()<=0:
-        print("No free beds in this room.")
+        print("No free beds in this room")
         return
     old_room.students.remove(student)
     new_room.add_student(student)
@@ -153,11 +141,11 @@ def transfer_student(mgr):
     print("Student transferred successfully")
 def vacancies(mgr):
     if len(mgr.rooms)==0:
-        print("No rooms available.")
+        print("No rooms available")
         return
     print("\n--- VACANCIES BY ROOM ---")
     for r in mgr.rooms.values():
-        print("Room:", r.room_no, "| Block:", r.block, "| Type:", r.room_type, "| Free beds:", r.free_beds())
+        print("Room:",r.room_no,"| Block:",r.block,"| Type:",r.room_type,"| Free beds:",r.free_beds())
     print("\n--- VACANCIES BY BLOCK ---")
     blocks={}
     block_cap={}
@@ -177,19 +165,19 @@ def vacancies(mgr):
             types[r.room_type]=0
         types[r.room_type]+=fb
     for b in blocks:
-        print("Block", b, ":", blocks[b], "free beds")
+        print("Block",b,":",blocks[b],"free beds")
     print("\n--- VACANCIES BY TYPE ---")
     for t in types:
-        print(t, ":", types[t], "free beds")
+        print(t,":",types[t],"free beds")
     print("\n--- BLOCK OCCUPANCY ---")
     for b in block_cap:
         if block_cap[b]>0:
             percentage=(block_occ[b]/block_cap[b])*100
         else:
             percentage=0.0
-        print("Block", b, ":", round(percentage, 2), "% occupied")
+        print("Block",b,":",round(percentage,2),"% occupied")
 def search_student(mgr):
-    reg_no = input("Enter register number: ").strip()
+    reg_no=input("Enter register number: ").strip()
     room,student=mgr.find_student(reg_no)
     if room is None:
         print("Student not found")
@@ -202,14 +190,15 @@ def search_student(mgr):
     print("Block:",room.block)
     print("Floor:",room.floor)
     print("Room Type:",room.room_type)
+    print("Capacity:",room.capacity)
     print("Roommates:")
-    found = False
+    found=False
     for s in room.students:
         if s.reg_no!=reg_no:
             print(s.name)
             found=True
     if not found:
-        print("No roommates.")
+        print("No roommates")
 def main():
     mgr=HostelManager()
     mgr.load_data()
@@ -224,7 +213,6 @@ def main():
         print("0. Exit")
         choice=input("Enter your choice: ")
         if choice=="1":
-            
             add_room(mgr)
         elif choice=="2":
             allot_student(mgr)
@@ -240,8 +228,8 @@ def main():
             print("Thank you!")
             break
         else:
-            print("Invalid choice.")
-if __name__ == "__main__":
+            print("Invalid choice")
+if __name__=="__main__":
     main()
 
    
